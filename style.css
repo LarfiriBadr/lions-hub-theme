@@ -1,0 +1,52 @@
+/*
+Theme Name: Road to Morocco 2030
+Theme URI: http://rtm2030.local
+Author: Antigravity Awesome Skills
+Author URI: https://example.com
+Description: Custom OOP theme for Road to Morocco 2030 using PSR-4 Autoloading and modern aesthetics.
+Version: 1.0.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: rtm2030
+*/
+
+:root {
+	--rtm-red: #E50011;
+	--rtm-green: #17A376;
+	--rtm-gold: #D29D63;
+	--rtm-bg: #0f172a; /* Dark theme background */
+	--rtm-text: #f8fafc;
+	--font-head: 'Montserrat', sans-serif;
+	--font-body: 'Inter', sans-serif;
+}
+
+body {
+	font-family: var(--font-body);
+	background-color: var(--rtm-bg);
+	color: var(--rtm-text);
+	margin: 0;
+	padding: 0;
+	-webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	font-family: var(--font-head);
+	color: var(--rtm-gold);
+	font-weight: 700;
+}
+
+a {
+	color: var(--rtm-green);
+	text-decoration: none;
+	transition: color 0.3s ease;
+}
+
+a:hover {
+	color: var(--rtm-red);
+}
+
+.container {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 0 20px;
+}
