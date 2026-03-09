@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
+  <defs>
+    <!-- Droplet shape: pointed top, rounded bottom -->
+    <path id="drop" d="M0,-60 C30,-15 40,15 40,40 C40,65 20,80 0,80 C-20,80 -40,65 -40,40 C-40,15 -30,-15 0,-60 Z" />
+  </defs>
+  
+  <!-- Geometric broken pentagram with #17A376 (Forest Green) -->
+  <g fill="none" stroke="#17A376" stroke-width="45" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top to BotLeft -->
+    <line x1="500" y1="150" x2="294" y2="763" />
+    <!-- BotLeft to TopRight -->
+    <line x1="294" y1="763" x2="832" y2="371" />
+    <!-- TopRight to TopLeft -->
+    <line x1="832" y1="371" x2="167" y2="371" />
+    <!-- TopLeft to BotRight (Broken midway) -->
+    <line x1="167" y1="371" x2="436" y2="567" />
+    <!-- BotRight to Top (Broken at base) -->
+    <line x1="602" y1="456" x2="500" y2="150" />
+    <!-- Floating detached green stroke simulating a broken piece -->
+    <line x1="580" y1="650" x2="680" y2="730" />
+  </g>
+  
+  <!-- 3 Red Splashes with #E50011 (Moroccan Red) -->
+  <g fill="#E50011">
+    <!-- Escaping off top right -->
+    <use href="#drop" x="880" y="220" transform="rotate(35 880 220) scale(1.05)" />
+    <!-- Bursting from the center break -->
+    <use href="#drop" x="650" y="550" transform="rotate(70 650 550) scale(0.9)" />
+    <!-- Flowing from bottom right -->
+    <use href="#drop" x="780" y="680" transform="rotate(110 780 680) scale(1.15)" />
+  </g>
+</svg>

@@ -18,3 +18,4 @@ $autoloader->addNamespace('RTM2030\\', get_template_directory() . '/src/');
 // Instantiate CPTs
 \RTM2030\CPT\Player::get_instance();
 \RTM2030\CPT\News::get_instance();
+\RTM2030\CPT\Quiz::get_instance();

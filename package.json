@@ -1,0 +1,15 @@
+{
+    "name": "lions-hub",
+    "version": "1.0.0",
+    "description": "Custom OOP theme for Road to Morocco 2030",
+    "main": "index.js",
+    "scripts": {
+        "build": "sass assets/scss/main.scss style.css --style compressed",
+        "watch": "sass --watch assets/scss/main.scss style.css"
+    },
+    "author": "Antigravity Awesome Skills",
+    "license": "GPL-2.0-or-later",
+    "devDependencies": {
+        "sass": "^1.71.0"
+    }
+}

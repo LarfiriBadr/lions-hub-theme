@@ -1,0 +1,19 @@
+/*
+Theme Name: Lions Hub
+Theme URI: http://rtm2030.local
+Author: Antigravity Awesome Skills
+Author URI: https://example.com
+Description: Custom OOP theme for Road to Morocco 2030 using PSR-4 Autoloading and SCSS architecture.
+Version: 1.1.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: lions-hub
+*/
+
+@import 'variables';
+@import 'header';
+@import 'hero';
+@import 'cards';
+@import 'alboraq';
+@import 'stadiums';
+@import 'quiz';

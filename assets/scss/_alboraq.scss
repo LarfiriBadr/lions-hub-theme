@@ -1,0 +1,162 @@
+.rtm-alboraq-planner {
+    background: var(--rtm-bg);
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(210, 157, 99, 0.2), transparent);
+    }
+}
+
+.alboraq-map-container {
+    padding: 6rem 0;
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.route-line {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-50%);
+    z-index: 1;
+    transition: var(--transition-smooth);
+}
+
+.alboraq-map-container:hover .route-line {
+    background: var(--rtm-gold);
+    box-shadow: 0 0 15px rgba(210, 157, 99, 0.5);
+}
+
+.route-nodes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.city-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    cursor: pointer;
+
+    .node-dot {
+        width: 16px;
+        height: 16px;
+        background: var(--rtm-bg);
+        border: 3px solid #334155;
+        border-radius: 50%;
+        transition: var(--transition-smooth);
+    }
+
+    .node-label {
+        font-family: var(--font-head);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        color: var(--rtm-text-muted);
+        font-size: 0.85rem;
+        transition: var(--transition-smooth);
+    }
+
+    &:hover {
+        .node-dot {
+            background: var(--rtm-gold);
+            border-color: var(--rtm-gold);
+            box-shadow: 0 0 15px var(--rtm-gold);
+            transform: scale(1.2);
+        }
+
+        .node-label {
+            color: var(--rtm-gold);
+            transform: translateY(-5px);
+        }
+    }
+}
+
+.route-segment {
+    flex-grow: 1;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+
+    .travel-time {
+        background: var(--rtm-card-bg);
+        padding: 0.5rem 1rem;
+        border-radius: 30px;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        border: 1px solid rgba(210, 157, 99, 0.3);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+
+        i {
+            color: var(--rtm-gold);
+            font-size: 14px;
+        }
+
+        span {
+            font-family: var(--font-head);
+            font-weight: 700;
+            font-size: 0.75rem;
+            color: var(--rtm-text);
+        }
+    }
+
+    &:hover .travel-time {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.alboraq-footer {
+    margin-top: 2rem;
+
+    .total-info {
+        color: var(--rtm-text-muted);
+        font-size: 0.9rem;
+
+        strong {
+            color: var(--rtm-gold);
+            font-size: 1.1rem;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .alboraq-map-container {
+        padding: 4rem 1rem;
+    }
+
+    .route-segment .travel-time {
+        opacity: 1;
+        transform: none;
+        padding: 0.3rem 0.6rem;
+
+        span {
+            font-size: 0.65rem;
+        }
+    }
+
+    .city-node .node-label {
+        font-size: 0.7rem;
+    }
+}

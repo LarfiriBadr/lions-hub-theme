@@ -1,0 +1,193 @@
+.rtm-stadium-spotlight {
+    background: var(--rtm-bg);
+    overflow: hidden;
+}
+
+.stadium-feature-grid {
+    display: flex;
+    flex-direction: column;
+}
+
+.stadium-feature-item {
+    min-height: 80vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+
+    &:last-child {
+        border-bottom: none;
+    }
+}
+
+.stadium-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; // Parallax effect
+    transition: transform 1.2s cubic-bezier(0.2, 0, 0.2, 1);
+    z-index: 1;
+}
+
+.stadium-feature-item:hover .stadium-bg {
+    transform: scale(1.05);
+}
+
+.stadium-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(11, 17, 33, 0.95) 0%, rgba(11, 17, 33, 0.7) 50%, transparent 100%);
+    z-index: 2;
+
+    @media (max-width: 992px) {
+        background: rgba(11, 17, 33, 0.8);
+    }
+}
+
+.stadium-content-wrapper {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    padding: 4rem 2rem;
+}
+
+.stadium-info {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.2, 0, 0.2, 1);
+}
+
+// In-view animation simulation (could be done with intersection observer later)
+.stadium-feature-item {
+    .stadium-info {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.stadium-location {
+    font-family: var(--font-head);
+    color: var(--rtm-gold);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.stadium-name {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+    color: white;
+}
+
+.stadium-desc {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--rtm-text-muted);
+    max-width: 500px;
+    margin-bottom: 3rem;
+}
+
+.stadium-tech-specs {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+
+    @media (max-width: 576px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.spec-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: var(--transition-smooth);
+
+    &:hover {
+        background: rgba(210, 157, 99, 0.1);
+        border-color: var(--rtm-gold);
+        transform: translateY(-5px);
+    }
+
+    .spec-header {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin-bottom: 0.75rem;
+
+        i {
+            color: var(--rtm-gold);
+            font-size: 18px;
+        }
+
+        span {
+            font-family: var(--font-head);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            color: white;
+        }
+    }
+
+    .spec-text {
+        font-size: 0.85rem;
+        color: var(--rtm-text-muted);
+        margin: 0;
+    }
+}
+
+.stadium-capacity-badge {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--rtm-gold);
+    color: var(--rtm-bg);
+    padding: 1rem 2rem;
+    border-radius: 4px;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+
+    .cap-label {
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        font-weight: 800;
+        letter-spacing: 1px;
+        opacity: 0.8;
+    }
+
+    .cap-value {
+        font-family: var(--font-head);
+        font-size: 1.75rem;
+        font-weight: 800;
+        line-height: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .stadium-feature-item {
+        min-height: 600px;
+    }
+
+    .stadium-capacity-badge {
+        bottom: 1rem;
+        right: 1rem;
+        padding: 0.75rem 1.5rem;
+
+        .cap-value {
+            font-size: 1.25rem;
+        }
+    }
+}
